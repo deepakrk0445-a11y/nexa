@@ -1,0 +1,6 @@
+{
+  "name": "My First Smart Learning & Activity Bundle",
+  "description": "Bilingual English & Marathi 413-page printable learning and activity bundle for kids aged 4–10 years by NexaDigital D45.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

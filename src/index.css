@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1E3264;
+  --color-navy-deep: #142247;
+  --color-ink-muted: #4A5A80;
+  --color-surface-soft: #F8FAFC;
+  --color-pink-pop: #EC4889;
+  --color-sky-pop: #2E90D5;
+  --color-emerald-pop: #28A765;
+  --color-orange-pop: #F7941D;
+  --color-yellow-pop: #FFD23F;
+  --color-purple-pop: #7C5CD6;
+  --color-coral-pop: #E34B4B;
+
+  --font-display: "Baloo 2", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-marathi: "Noto Sans Devanagari", "Baloo 2", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #1E3264;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  html[lang="mr"] body {
+    font-family: var(--font-marathi);
+  }
+
+  html[lang="mr"] h1,
+  html[lang="mr"] h2,
+  html[lang="mr"] h3 {
+    font-family: var(--font-display);
+    line-height: 1.25;
+  }
+}
+
+/* 3D Hardcover Book Stage Helpers */
+.book-stage {
+  perspective: 1600px;
+}
+
+.book-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.book-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Subtle dot-grid paper backdrop matching a clean kids activity desk */
+.bg-activity-dots {
+  background-image: radial-gradient(rgba(30, 50, 100, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Playful button shimmer & gentle glow for main SuperProfile CTA */
+@keyframes cta-glow {
+  0%, 100% {
+    box-shadow: 0 12px 30px -8px rgba(236, 72, 137, 0.45), 0 4px 12px -4px rgba(30, 50, 100, 0.16);
+  }
+  50% {
+    box-shadow: 0 16px 38px -6px rgba(236, 72, 137, 0.62), 0 6px 16px -4px rgba(247, 148, 29, 0.28);
+  }
+}
+
+.cta-glow {
+  animation: cta-glow 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta-glow {
+    animation: none;
+  }
+}
